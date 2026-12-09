@@ -254,7 +254,10 @@ async function runTick(result: TickResult, dryRun: boolean) {
 
   const [ours, live] = await Promise.all([db.select().from(positions), alpaca.getPositions()]);
   const liveSymbols = new Set(live.map((p) => p.symbol));
-  const { symbols: scan, sectors } = await scanList(settings);
+  // Kill switch on: nothing can be entered, so the candidate scan and its market data are skipped altogether.
+  // The tick still syncs fills and closes, records equity and manages open positions.
+  const scanOff = settings.killSwitch && !dryRun;
+  const { symbols: scan, sectors } = scanOff ? { symbols: [] as string[], sectors: {} as Record<string, string> } : await scanList(settings);
   const symbols = [...new Set([...scan, "SPY", ...ours.map((p) => p.symbol)])]; // SPY: market benchmark
   const barsBySymbol = await alpaca.getDailyBars(symbols);
   const elapsed = Math.min(Math.max((etMinutes() - 570) / 390, 0), 1);
@@ -355,6 +358,7 @@ async function runTick(result: TickResult, dryRun: boolean) {
   const gateFor = (def: Strategy) => windowGate(def.entryFromOpen);
   const gate = windowGate();
   result.gate = gate;
+  if (scanOff) return;
 
   // ---- Candidates ----
   const held = new Set([...ours.map((p) => p.symbol), ...liveSymbols]);

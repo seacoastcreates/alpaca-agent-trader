@@ -8,6 +8,10 @@
 >   `close <TICKER>`, `status`.
 > - Those trades are recorded here under the strategy `manual`. The dashboard shows them and the `trades` table gets
 >   the round trip when they close, but nothing exits them automatically.
+> - While the kill switch is on, the one-minute tick does bookkeeping only (fills, closes, the `trades` row, the
+>   equity chart). It does not scan for candidates, and the scan-list refresh job is skipped.
+> - The news sentiment reader is switched off in Settings, and the daily Claude journal is skipped while the kill
+>   switch is on (its end-of-day sync still runs).
 > - All bot positions were closed on 2026-12-09. Everything below about strategies, the Claude reviewer and automatic
 >   exits describes how the bot used to trade and is kept for reference.
 
