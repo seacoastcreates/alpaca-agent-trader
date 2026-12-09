@@ -9,7 +9,8 @@
     "lint": "eslint",
     "dry-run": "tsx scripts/dry-run.ts",
     "db:push": "drizzle-kit push",
-    "universe": "tsx --env-file=.env.local scripts/universe.ts"
+    "universe": "tsx --env-file=.env.local scripts/universe.ts",
+    "trade": "tsx --env-file=.env.local scripts/trade.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.133.0",

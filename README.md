@@ -1,5 +1,16 @@
 # Rulebook Trader
 
+> **Status as of 2026-12-09: the bot rules are retired. They didn't work.**
+>
+> - No strategy opens trades any more. The kill switch is on and stays on.
+> - Every trade is called by the owner in a Claude Code session and placed through the Alpaca API with
+>   `npm run trade` (`scripts/trade.ts`): `buy <TICKER | OCC symbol> <qty> [--limit p] [--stop p] [--target p]`,
+>   `close <TICKER>`, `status`.
+> - Those trades are recorded here under the strategy `manual`. The dashboard shows them and the `trades` table gets
+>   the round trip when they close, but nothing exits them automatically.
+> - All bot positions were closed on 2026-12-09. Everything below about strategies, the Claude reviewer and automatic
+>   exits describes how the bot used to trade and is kept for reference.
+
 Rules-based swing trading on an **Alpaca paper account**, with Claude as a risk reviewer.
 
 - **Strategies** (daily bars, run side by side, each toggleable with editable params):
